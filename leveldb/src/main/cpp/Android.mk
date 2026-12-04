@@ -25,6 +25,9 @@ LOCAL_STATIC_LIBRARIES  +=  leveldb-mcpe
 
 LOCAL_LDLIBS            +=  -llog -ldl -lz
 
+# Alinhamento de pagina de 16 KB (Android 15+ em aparelhos de 16KB).
+LOCAL_LDFLAGS           +=  -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
+
 LOCAL_CPP_FEATURES      += exceptions
 
 #Asan
