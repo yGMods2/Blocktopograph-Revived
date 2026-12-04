@@ -81,11 +81,6 @@
                 android:value="com.mithrilmania.blocktopograph.WorldActivity" />
         </activity>
 
-        <meta-data
-            android:name="android.support.VERSION"
-            android:value="28.0.0"
-            tools:node="replace" />
-
     </application>
 
 </manifest>
