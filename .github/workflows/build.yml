@@ -28,8 +28,22 @@ jobs:
 
       - name: Clona o motor nativo leveldb-mcpe
         run: |
-          git clone --depth 1 https://github.com/Mojang/leveldb-mcpe.git leveldb/src/main/cpp/leveldb-mcpe
-          ls leveldb/src/main/cpp/leveldb-mcpe/db | head
+          # O repo original da Mojang saiu do ar; tenta os mirrors publicos conhecidos.
+          dst=leveldb/src/main/cpp/leveldb-mcpe
+          ok=0
+          for url in \
+            https://github.com/Amulet-Team/leveldb-mcpe.git \
+            https://github.com/reedacus25/leveldb-mcpe.git \
+            https://github.com/Element-0/leveldb-mcpe.git \
+            https://github.com/Mojang/leveldb-mcpe.git ; do
+            echo "Tentando $url"
+            rm -rf "$dst"
+            if git clone --depth 1 "$url" "$dst" 2>/dev/null && [ -d "$dst/db" ]; then
+              echo "Usando $url"; ok=1; break
+            fi
+          done
+          if [ "$ok" != "1" ]; then echo "Nenhum mirror do leveldb-mcpe funcionou"; exit 1; fi
+          echo "Fontes em db/:"; ls "$dst/db" | head
 
       - name: Build (debug)
         run: gradle :app:assembleDebug --no-daemon --stacktrace
