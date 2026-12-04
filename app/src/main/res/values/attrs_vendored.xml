@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reimplementacoes locais (expansionpanel / nestedradiobutton) -->
+    <declare-styleable name="ExpansionHeader">
+        <attr name="expansion_layout" format="reference" />
+        <attr name="expansion_headerIndicator" format="reference" />
+        <attr name="expansion_toggleOnClick" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="NestedFrameRadioGroup">
+        <attr name="checkedButton" format="reference" />
+    </declare-styleable>
+</resources>

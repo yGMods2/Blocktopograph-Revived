@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Toast;
 import android.view.ViewGroup;
 
 import androidx.annotation.IdRes;
@@ -26,8 +27,6 @@ import com.mithrilmania.blocktopograph.databinding.IncludeBlockBinding;
 import com.mithrilmania.blocktopograph.flat.PickBlockActivity;
 import com.mithrilmania.blocktopograph.map.selection.SelectionMenuFragment;
 import com.mithrilmania.blocktopograph.util.UiUtil;
-import com.tomergoldst.tooltips.ToolTip;
-import com.tomergoldst.tooltips.ToolTipsManager;
 
 import java.io.Serializable;
 
@@ -44,7 +43,6 @@ public class SearchAndReplaceFragment extends DialogFragment {
     };
     private FragSerachAndReplaceBinding mBinding;
     private SelectionMenuFragment.EditFunctionEntry mEntry;
-    private ToolTipsManager mToolTipsManager;
     private BlockRegistry registry;
 
     public static SearchAndReplaceFragment newInstance(BlockRegistry registry, SelectionMenuFragment.EditFunctionEntry entry) {
@@ -104,7 +102,6 @@ public class SearchAndReplaceFragment extends DialogFragment {
         mBinding.replaceBlockFg.getRoot().setOnClickListener(this::onBlockItemClick);
         mBinding.ok.setOnClickListener(this::onClickOk);
         mBinding.help.setOnClickListener(this::onClickHelpMain);
-        mToolTipsManager = new ToolTipsManager();
         View root = mBinding.getRoot();
         Dialog dialog = getDialog();
         if (dialog instanceof AlertDialog) {
@@ -114,12 +111,7 @@ public class SearchAndReplaceFragment extends DialogFragment {
     }
 
     private void onClickHelpMain(@NonNull View view) {
-        if (mToolTipsManager.findAndDismiss(view)) return;
-        ToolTip.Builder builder = new ToolTip.Builder(
-                view.getContext(), view, mBinding.frameMain,
-                getString(R.string.map_edit_snr_help_background), ToolTip.POSITION_BELOW)
-                .setAlign(ToolTip.ALIGN_LEFT);
-        mToolTipsManager.show(builder.build());
+        Toast.makeText(view.getContext(), R.string.map_edit_snr_help_background, Toast.LENGTH_LONG).show();
     }
 
     private int getSearchInCode() {

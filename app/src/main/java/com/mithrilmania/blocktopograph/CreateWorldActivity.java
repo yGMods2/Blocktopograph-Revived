@@ -41,8 +41,6 @@ import com.mithrilmania.blocktopograph.util.ConvertUtil;
 import com.mithrilmania.blocktopograph.util.IoUtil;
 import com.mithrilmania.blocktopograph.util.McUtil;
 import com.mithrilmania.blocktopograph.util.UiUtil;
-import com.tomergoldst.tooltips.ToolTip;
-import com.tomergoldst.tooltips.ToolTipsManager;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -61,14 +59,12 @@ public final class CreateWorldActivity extends AppCompatActivity {
 
     public static final int REQUEST_CODE_PICK_BIOME = 2012;
     private ActivityCreateWorldBinding mBinding;
-    private ToolTipsManager mToolTipsManager;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mBinding = DataBindingUtil.setContentView(this, R.layout.activity_create_world);
         //mBinding.scroll.post(()->mBinding.scroll.doOverScroll());
-        mToolTipsManager = new ToolTipsManager();
         Log.logFirebaseEvent(this, Log.CustomFirebaseEvent.CREATE_WORLD_OPEN);
 
         setBiomeToView(Biome.JUNGLE);
@@ -80,13 +76,7 @@ public final class CreateWorldActivity extends AppCompatActivity {
     }
 
     public void onClickHelpLayers(View view) {
-        View anchorView = (View) view.getParent();
-        if (mToolTipsManager.findAndDismiss(anchorView)) return;
-        ToolTip.Builder builder = new ToolTip.Builder(
-                this, anchorView, mBinding.helpFrameLayers,
-                getString(R.string.edit_flat_help), ToolTip.POSITION_ABOVE)
-                .setAlign(ToolTip.ALIGN_LEFT);
-        mToolTipsManager.show(builder.build());
+        Toast.makeText(this, R.string.edit_flat_help, Toast.LENGTH_LONG).show();
     }
 
     public void onClickChangeBiome(View view) {
